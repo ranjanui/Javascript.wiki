@@ -259,5 +259,98 @@ var myObj = {
   }
 }
 
-console.log(myObj.objProp.innerProp)
+console.log(myObj.objProp.innerProp);
+console.log(myObj.objProp[innerProp]);
 ```
+
+#### Revisiting operator (===) for Object
+```
+var myObj = {
+  "myProp": "Hello"
+}
+var myObj2 = myObj // both object points to same variable
+console.log(myObj2 === myObj); //true
+```
+
+#### Revisiting null and undefined for Object
+```
+var person = {
+  'firstName': 'Ranjan',
+  'middleName': null, //initializing a non value
+  'lastName': 'Kumar'
+}
+person.age //undefined //not initializing a non value
+```
+
+#### Deleting property from object
+```
+var person = {
+  'firstName': 'Ranjan',
+  'middleName': null, //initializing a non value
+  'lastName': 'Kumar',
+   'age': 25
+}
+
+person.age = undefined; // property still exist, not removed
+
+delete person.age; //actual deletion of property
+```
+
+### Array
+```
+var myArr = [10, 20, 30]; // inline
+myArr[0] - 10
+myArr[1] - 20
+myArr[2] - 30
+myArr['2'] - 30 // again type coercion
+myArr[3] - undefined // similar to access a property of an object which doesn't exist
+```
+
+* length of array
+```
+myArr.length //myArr is an object and we using (.) operator to get length properties
+```
+* An array is an object with some special properties
+* an array is an object whose property name are number
+```
+myArr = ["hello", "world"]; //length = 2
+myArr[2] = "foo"; //length = 3
+myArr[200] = "baz" //length = 201
+
+// length count the last index to calculate the size
+
+```
+* if i add a value with no index property that is number, the length property unchanged
+```
+myArr = ["hello", "world"]; //length = 2
+myArr["kk"] = "baz" //it will add this property but length remains same, as it counts only property name with integer 
+``` 
+
+### Wrapper Object
+* is string a primitive?
+```
+var str = "Hello World";
+str.length // 11 ?
+
+// how can we use (dot) notation with primitive
+
+//again
+console.log(typeof str); // string, again confusion
+```
+
+* Javascript have equivalent Object for primitive
+```
+var str = "Hello World";
+str.length // temp object created, access length, and destryed, this is why str is still string
+```
+
+* Type of wrapper object
+1. String
+2. Number
+3. Boolean
+
+
+### Function
+* piece of code that isolated, and called in other piece of code
+
+
