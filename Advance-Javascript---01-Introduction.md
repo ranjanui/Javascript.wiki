@@ -1,0 +1,208 @@
+# Advance Javascript
+
+## 1. Introduction to Javascript
+* Pre - fundamental of other languages - basic construct
+* coming from family of - c language - share similar syntax
+
+### what is Javascript?
+* Definition: JS - a lightweight, interpreted, object-oriented language with first-class function and is best known as the scripting language for web pages, but it's used in many non-browser environments as well.
+* Lightweight - small memory footprint, easy to implement
+* interpreted - no compilation happen
+* Object oriented - modeled your code around object
+* First-class function - function can be used as a variable - function can be assigned to variables
+* Scripting Language - Instruction is written for runtime environment - executes various commands- list of command taken into a file - script, environment may be - web browser
+
+
+### Why Learn it?
+* Client side web development
+  1. Native Javascript
+  2. Jquery
+  3. Angular, React, Ember etc
+* Server side development
+  1. Nodejs
+  2. Expressjs
+* Browser Extension
+* Desktop application
+* Mobile application
+* IOT application
+
+### History of the language
+* Most hated language - Most loved language - Javascript
+* Created with certain reason in mind so having design around that reason
+* Brendan Eich at Netscape - early it is called livescript - people called it javascript
+* created in 10 days - some mistakes still in language
+* design goal - easy to use 
+* forgiving language - makes assumption and forgive your mistakes
+* Netscape standardized by committee ECMA.
+* current version ES6 but may not support all features in any browser
+
+### Development Environment
+* A web browser
+* a notepad
+or 
+* IDE
+
+### Heads-up on some problem
+
+### Variable Declaration
+* Container for value
+```
+var val = 42; //dont have information about type of values
+or
+var val; //declares
+val = 42; //assign values
+```
+* **Primitive Types**
+  1. Number - double precision 64-bit format IEEE 754 values - no Integers 
+  2. String - sequence of Unicode character - 64bit 
+  3. Boolean - true / false
+  4. undefined - whole type system has value undefined in case of undefined type
+  5. null - 
+  6. Symbol(ES6) - 
+
+* colors of types in console shown in different color
+```
+var a = 10;
+a is variable of type number - false
+a is variable that holds a value of type number - true
+
+cause
+a = "ranjan";
+
+so it a loose typing language
+```
+
+* same variable can be assigned to different value.
+```
+var val; //declaration //val is undefined now
+val = 42; definition
+```
+
+* **Undefined vs null**: both are non-value
+  1. if not answer a question - undefined - empty form field - forgot to answer
+  2. if provides an answer that is not applicable - null - there is value null - intentionally put non-value
+  eg: middle name in a form
+
+* Variable and value can be interrogated(identify what type of variable is) - using **typeof**
+```
+var a = 10;
+console.log(typeof a);
+
+a = null;
+console.log(typeof a); //object //bug in javascript still exist
+```
+
+### Type Coercion and === operator
+* when operands of an operator have different types, one of them is automatically converted to equivalent type to perform that operation
+* Javascript is flexible with typing
+* Values of all types have an associated boolean value.(don't need boolean for check a condition)
+* always use === for precise check (both value and type)
+```
+123 + "4" -> 1234 // error in other language
+```
+* "=" - assignment
+* "==" - Compare two values
+
+```
+var a = 10;
+var b = 10;
+
+if(a==b) {
+  console.log("values are equal"); // it work
+}
+==========================
+var a = 10;
+var b = "10";
+
+if(a==b) {
+  console.log("values are equal"); // it works again
+}
+==========================
+var a = 10;
+var b = "10";
+
+if(a===b) { //no type conversion
+  console.log("values are equal"); // it won't run
+}
+```
+
+* we can use value as true value 
+```
+var a = 10;
+if(a) { //true //non zero value
+  console.log("working")
+}
+========================
+
+var a = 0; //false //zero
+if(a) {
+  console.log("working")
+}
+=========================
+
+var a = -1;
+if(a) { // true //non zero value
+  console.log("working")
+}
+========================
+
+var a = "me";
+if(a) { //true //non zero value
+  console.log("working")
+}
+========================
+var a = ""; //empty string
+if(a) { //false 
+  console.log("working")
+}
+========================
+
+var a = undefined;
+if(a) { //false
+  console.log("working")
+}
+=======================
+
+var a = null;
+if(a) { //false
+  console.log("working")
+}
+```
+
+### Objects
+* JS is not a class-based language(don't need a class to create an object)
+* Object consists of properties.
+* different ways of creating object in Javascript
+  1. Inline - add property dynamically
+```
+var myObj = {}; //creating empty object
+console.log(myObj);
+myObj.prop = "Hello"; //adding property to object {prop: "Hello"}
+myObj.prop2 = 123; //adding another property to myObj object
+
+console.log(myObj.prop); //getting property from object
+```
+  
+   2. Literal - we know what property we have
+```
+var myObj = {
+  prop: "Hello",
+  prop2: 123
+}
+```
+      i. we don't have accessor here - public / private / protected like in java
+      ii. we can add properties on the fly
+      iii. if you access a property that don't exist - returns undefined
+
+```
+var myObj = {
+  prop: "Hello",
+  prop2: 123
+}
+
+console.log(myObj.prop1); //undefined
+```
+
+
+
+  
