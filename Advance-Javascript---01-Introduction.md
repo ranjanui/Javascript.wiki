@@ -351,6 +351,246 @@ str.length // temp object created, access length, and destryed, this is why str 
 
 
 ### Function
-* piece of code that isolated, and called in other piece of code
+* piece of code that isolated, and called in other pieces of code
+```
+//declaring a function
+function sayHello() {
+  console.log("Hello");
+}
+
+//calling a function
+sayHello();
+```
+
+```
+//with param
+function sayHello(name) { //param list of variable comma separated
+  console.log("Hello"+ name);
+}
+
+//calling a function
+sayHello("ranjan");
+```
+
+```
+//declaring a function
+function sayHello(name, timeOfDay) {
+  console.log("Hello " + timeOfDay);
+}
+
+//calling a function
+sayHello("Ranjan", "afternoon");
+sayHello("Ranjan"); //with only one argument?
+sayHello("Ranjan", "afternoon", 48); //third argument ingonred
+```
+
+* Overloading of function not possible in Javascript
+```
+function a(){
+  console.log("b");
+}
+function a(){
+  console.log("a");
+}
+a();
+```
+just run the last function definition, so it print a
+
+* return any value from function using **return** keyword
+```
+function sum(a, b) {
+  return a + b;
+}
+var returnVal = sum(2, 5);
+```
+
+```
+function a() {
+  return;
+}
+console.log(a()); // if nothing value returning, it is undefined
+```
+
+### Function Expression
+* we can also declare a function using function expression
+* function is first class value, can be assigned to any variable
+* with a function expression, we need to put a semicolon at the end, but with function decaration no need to put a semicolon at end.
+```
+//function foo is assigned to var a
+var a  = function foo() {
+  console.log("woring")
+};
+a(); //value a is a function instance
+```
+
+* Anonymous function expression
+```
+var a  = function () {
+  console.log("woring")
+};
+a(); //value a is a function instance
+
+a = 1; //a loses function if we using anonymous function epression
+``` 
+
+* passing function as parameter - function as argument
+```
+var f = function () {
+  console.log("hello");
+}
+
+var executor = function (fn) {
+  fn();
+}
+
+executor(f);
+```
+
+```
+var f = function (n) {
+  console.log("hello "+ n);
+}
+
+var executor = function (fn, name) {
+  fn(name);
+}
+
+executor(f, "ranjan");
+```
+
+
+#### Function on Object - function as an object property
+```
+var myObj = {
+  "testProp": true
+}
+
+myObj.myMethod = function() {
+  console.log("Function in object");
+};
+
+myObj.myMethod();
+```
+
+#### this keywords
+```
+var person = {
+  "firstName": "Ranjan",
+  "lastName": "kumar",
+  "getFullName": function() {
+      return **person**.firstName + " " + **person**.lastName; //we need to get the name of object, if we changed the name of object, this will break
+   }
+}
+
+var fullName = person.getFullName();
+
+//it will gives error when
+var person2 = person;
+var fullName2 = person2.getFullName();  // undefined undefined
+```
+
+```
+var person = {
+  "firstName": "Ranjan",
+  "lastName": "kumar",
+  "getFullName": function() {
+      return **this**.firstName + " " + **this**.lastName; //we need to get the name of object, if we changed the name of object, this will break
+   }
+}
+
+var fullName = person.getFullName();
+```
+
+```
+var person = {
+  "firstName": "Ranjan",
+  "lastName": "kumar",
+  "getFullName": function() {
+      return this.firstName + " " + this.lastName;
+   },
+   "address": {
+      "street": "123, 3S Street",
+      "city": "35",
+      "state": "CA"
+   },
+   "isFromState": function(state){
+      return (this.address.state === state);
+   }
+}
+
+console.log(person.isFromState("pa"));
+```
+
+
+### Default function arguments
+* we get some implicit argument weather we define or not.
+```
+function add() {
+  console.log(arguments);
+}
+add();
+```
+
+* we get some implicit argument weather we define or not.
+```
+function add(a,b,c) {
+  console.log(arguments);
+}
+add(2,3,4,6,7,8); //with arguments all the params are avaiable
+```
+
+### Array Methods
+* push - add one element from last
+```
+var myArr = [4,5,7,2];
+myArr.push(300);
+```
+
+* pop - remove element from last
+```
+var myArr = [4,5,7,2, 300];
+myArr.push();
+```
+
+* shift - remove element from front
+```
+var myArr = [4,5,7,2, 300];
+myArr.shift();
+```
+
+* unshift - remove element from front
+```
+var myArr = [4,5,7,2, 300];
+myArr.unshift('55');
+```
+
+* forEach - loop through an array
+```
+var myArr = [4,3,5,7,11,9];
+
+myArr.forEach(function(item, idx, array){
+  console.log(item, idx);
+})
+```
+
+### Other Object
+
+#### Math
+
+#### Date
+
+### Next Step
+
+#### Scopes and Closures
+
+#### Object and Prototypes
+
+#### Asynchronous Javascript - Callbacks and Promises
+
+#### Client Side Frameworks - AngularJS, Jquery, Reacts
+
+#### Server Side Programming - Node, Express
+
+
 
 
