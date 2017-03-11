@@ -172,6 +172,7 @@ if(a) { //false
 ### Objects
 * JS is not a class-based language(don't need a class to create an object)
 * Object consists of properties.
+* Object can have methods.
 * different ways of creating object in Javascript
   1. Inline - add property dynamically
 ```
@@ -183,7 +184,7 @@ myObj.prop2 = 123; //adding another property to myObj object
 console.log(myObj.prop); //getting property from object
 ```
   
-   2. Literal - we know what property we have
+   2. Literal notaion - we know what property we have
 ```
 var myObj = {
   prop: "Hello",
@@ -203,6 +204,60 @@ var myObj = {
 console.log(myObj.prop1); //undefined
 ```
 
+   3. 
 
+#### **(.) dot notation and [] square bracket notation**
 
-  
+```
+var myObj = {
+  prop: "Hello",
+  prop2: 123
+}
+
+console.log(myObj[prop2]); 
+```
+
+* beneficial when need to work with key with spaces within and key with reserved word (if key is not a valid identofier)
+```
+var myObj = {
+  prop: "Hello",
+  prop2: 123,
+  "new prop": "ok",
+  "1": "one"
+}
+
+console.log(myObj[new prop]); //works fine but error when using .notation 
+console.log(myObj[1]); //works fine but error when using .notation 
+```
+
+* with dynamic key 
+```
+var myObj = {
+  prop: "Hello",
+  prop2: 123
+}
+
+var myKey = "prop2";
+console.log(myObj[myKey]);
+```
+
+#### Nested Object
+* Object is ref to a memory location, if one object is assign to another variable, both var points to same object
+```
+var myObj = {};
+var newObj = myObj;
+
+//both points to the same object
+```
+* an object can have properties that point to an another object
+```
+var myObj = {
+  prop: "Hello",
+  prop2: 123,
+  "objPro": {
+     "innerProp": "Inner Prop Value"
+  }
+}
+
+console.log(myObj.objProp.innerProp)
+```
