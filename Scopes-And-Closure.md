@@ -164,6 +164,23 @@ function myFun(name) { //function declaration2, var declaration 3
 }
 myFun("popo");
 ```
-* Execution step doesn't look for var declaration.
+* Execution step doesn't look for **var** declaration.
+* Execution part is for very very small time.
+* scope chain - during interpretation, runtime looking for variable name, if it is not found in the same scope, it look 1 level up.
+
+```
+var a = 10;
+function outer() {
+  var b = a;
+  console.log(b);
+  function inner() {
+    var b = 20;
+    var c = b;
+    console.log(c);
+  }
+  inner();
+}
+outer();
+```
 
 ## Closures
