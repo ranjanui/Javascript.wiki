@@ -183,4 +183,223 @@ function outer() {
 outer();
 ```
 
+```
+var a = 10;
+function outer() {
+  var b = a;
+  console.log(b);
+  function inner() {
+    var c = b;
+    console.log(c);  //undefined
+    var b = 20;
+  }
+  inner();
+}
+outer();
+```
+
+```
+console.log(a); //undefined
+var a = 10;
+```
+
+
+### Hoisting
+
+* in compilation pass, all the var declaration is hoisted at the very top of block.
+```
+a = 10; //write operation
+console.log(b); // read operation
+c++; //write operation
+
+hoisting
+
+var a;
+var b;
+var c;
+
+a = 10; // works
+console.log(b); // reference error, it read operation
+c++; //write operation
+```
+
+```
+myFn(); //function hoisted at very top, and working
+
+function myFn() {
+  console.log("working");
+}
+```
+
+```
+fnA(); //it is not work, at compilation step it undefined, not clear weather it is function or not
+
+var fnA = function() {
+  console.log("working");
+}
+```
+
+
+### Using strict mode
+* normal mode
+* Strict mode - in ECMA Script 5, tells interpreter to work in strict mode
+```
+"use strict";
+```
+
+```
+myName = "Ranjan"; //it works, create a var in global scope
+```
+
+```
+"use strict";
+myName = "Ranjan"; //reference error, undeclared variable
+```
+
+* can be used any section in code:
+```
+function myCode() {
+  "use strict";
+  
+  var myName = "Ranjan";
+}
+```
+
+
 ## Closures
+* 
+```
+var a = 10;
+
+function outer() {
+  var b = 20;
+
+  function inner() {
+     console.log(a);
+     console.log(b);
+  }
+  inner()
+}
+outer(); //print 10 and 20
+```
+
+```
+//write using function expression
+var a = 10;
+
+function outer() {
+  var b = 20;
+
+  var inner = function() {
+     console.log(a);
+     console.log(b);
+  }
+  return inner;
+}
+var innerFn = outer();
+innerFn(); //printed 10 and 20, 20 is inner value
+```
+* when function declaration happen, it remember function as well as their scope, so b has ref
+* A function which remeber their scope. weather it is declared inside any function.
+```
+var a = 10;
+
+function outer() {
+  var b = 20;
+
+  var inner = function() {
+     a++;
+     b++;
+     console.log(a);
+     console.log(b);
+  }
+  return inner;
+}
+var innerFn = outer();
+innerFn(); //printed 10 and 20, 20 is inner value
+
+var innerFn2 = outer();
+innerFn2(); //printed 11, 21, it means new copy of b is created in different scope.
+```
+
+### Closure in callbacks
+* javascript is single threaded, doesn't have features like wait, pause
+* we using callback for making page responsive
+* function comes with javascript engine
+```
+var a = 10;
+
+//wait for 1 sec
+
+var fn = function() {
+  console.log(a);
+}
+
+setTimeout(fn, 1000); //run fn() function after 1 sec 
+```
+* in above example, suppose if we pass the fn function somewhere where a is not known, still it will work - > this is because of closure.
+because fn knows about their scope where a is defined.
+
+* Another practical example of closure - Module Pattern
+```
+var person = {
+  "firstName": "Ranjan",
+  "lastName": "Kumar",
+  "getFirstName": function() {
+     return this.firstName; 
+   }
+  "getLastName": function() {
+     return this.lastName; 
+   }
+};
+
+how to prevent to access directly property of person firstName using . operator
+```
+* Using Module pattern we can achieve
+```
+function createPerson() {
+  var firstName = "Ranjan"; //this var only access by the function in the same scope
+  var lastName = "Kumar";
+  var returnObj = {
+    "getFirstName": function() {
+       return firstName; 
+     },
+    "getLastName": function() {
+       return lastName; 
+     },
+    "setFirstName": function(fName) {
+       return firstName; 
+     },
+    "setLastName": function(lName) {
+       return lastName; 
+     }
+   };
+   return returnObj;
+}
+
+var person = createPerson(); //create a copy
+console.log(person.getFirstName());
+
+> and using we can not access properties using . operaotr, because those values are now a local variable.
+
+```
+
+### Closure in Async callbacks
+```
+var i;
+for (i =0; i<10; i++) {
+  console.log(i);
+}
+```
+```
+var i;
+var printFn = function() {
+  console.log(i);
+}
+for (i =0; i<10; i++) {
+  setTimeout(printFn, 1000);
+}
+
+it prints 10 ten times, when setTimeout run, at that time the value of i become 10 because of loop run 10 times, and it prints after 1 sec.
+```
+
