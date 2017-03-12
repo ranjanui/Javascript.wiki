@@ -402,4 +402,43 @@ for (i =0; i<10; i++) {
 
 it prints 10 ten times, when setTimeout run, at that time the value of i become 10 because of loop run 10 times, and it prints after 1 sec.
 ```
+* how to prevent this problem, i need various copy of i, here only one copy of i what i have.
+```
+//using function for creating new scope
 
+var i;
+
+for(i=0; i<10; i++) {
+  (function() {
+     var currentValOfI = i;
+     setTimeout(function() {
+       console.log(currentValOfI);
+     }, 1000); 
+  })(); //IIFE (immediate invoked function expression)
+}
+```
+
+```
+//another way of declaring a variable
+
+var i;
+
+for(i=0; i<10; i++) {
+  (function(currentValOfI) {
+     setTimeout(function() {
+       console.log(currentValOfI);
+     }, 1000); 
+  })(i); //IIFE (immediate invoked function expression)
+}
+```
+
+## Conclusion
+* understanding scope, function scoping
+* IIFE
+* read operation / write operation
+* problem of global scope
+* hoisting
+* strict mode
+* closure
+* Module Pattern
+* closure in Aysnc programming
