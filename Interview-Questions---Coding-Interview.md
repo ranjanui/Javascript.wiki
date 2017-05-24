@@ -1,5 +1,5 @@
 # Most asked Question
-(https://www.interviewcake.com/question/python/js-scope?)`sfas`
+[https://www.interviewcake.com/question/python/js-scope?](https://www.interviewcake.com/question/python/js-scope?)
 ## 1. what would be output of the below program
 ```
 var text = 'outside';
