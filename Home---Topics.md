@@ -1,2 +1,2 @@
-1. Event Bubbling / Event Propagation - explanation
+1. Event Bubbling / Event Propagation - explanation / Javascript Event Deligation
 2. 
