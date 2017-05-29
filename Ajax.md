@@ -47,8 +47,22 @@ function ajaxHandle() {
 xhr.open('GET', 'abc.txt', false); 
 xhr.send(null);
 ```
+* The readyState property holds the status of the XMLHttpRequest.
+* The **onreadystatechange** event is triggered every time the **readyState** changes.
+* During a server request, the readyState changes from 0 to 4:
+0: request not initialized 
+1: server connection established
+2: request received 
+3: processing request 
+4: request finished and response is ready
 
 * Simple example of Post request
 ```
+<form name="theForm" action="">
+  Name: <input type="text" name="txtName" id="txtName" />
+  Email: <input type="text" name="txtEmail" id="txtEmail" />
+  <input type="submit" value="Submit"/>
+</form>
+
 
 ```
