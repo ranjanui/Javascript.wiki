@@ -6,6 +6,7 @@ function foo() {
   console.log("Welcome foo");
 }
 
+//another ways to writing function -> Function Expression
 var bar = function() {
   console.log("welcome bar")
 }
