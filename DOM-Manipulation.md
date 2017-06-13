@@ -237,6 +237,24 @@ el.insertBefore(newEl, null);
 el.insertBefore(newEl, el.childNodes[0]);
 ```
 
+### Wrap HTML structure arount an element
+
+### Clone an element - cloneNode(boolean)
+```
+var el = document.querySelector('div');
+var foo = el.cloneNode(true); //true for deep copy
+```
+
+### Iterating over a list of element 
+* Using for loop - we should have length of array in advance 
+```
+var divs = document.querySelectorAll('div');
+for (var i=0; i<divs.length ; i++) {
+    divs[i].style.color = "green";
+}
+```
+
+* Using while loop - 
 
 
 ## Attribute
@@ -246,6 +264,18 @@ el.insertBefore(newEl, el.childNodes[0]);
 ## Ajax
 
 ## Event
+* Binding and Unbinding Events
+
+### Prevent the default action and bubbling up the event
+```
+function handler(e) {
+    // stop the immediate action of this event
+    e.preventDefault();
+
+    // prevent the event fro bubbling up
+    e.stopPropagation();
+}
+```
 
 ## Effects
 
