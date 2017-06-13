@@ -102,6 +102,142 @@ el.lastChild
 ```
 
 ## Manipulation
+### Create a DOM Element
+#### createElement()
+```
+var el = document.createElement("div");
+el.innerHTML = '<p>Hello World!</p>';
+document.body.appendChild(el);
+```
+
+#### createTextNode()
+```
+var el = document.createTextNode("Hello World");
+document.body.appendChild(el);
+```
+
+### Replace a DOM Element - replaceChild()
+```
+var el = document.querySelector('div');
+var newEl = document.createElement('p');
+newEl.innerText('<strong>Hello World</strong>');
+el.parentNode.replaceChild(newEl, el);
+```
+
+### Unwrap a DOM Element
+```
+// select element to unwrap
+var el = document.querySelector('section');
+
+// get the element's parent node
+var parent = el.parentNode;
+
+// move all children out of the element
+while (el.firstChild) parent.insertBefore(el.firstChild, el);
+
+// remove the empty element
+parent.removeChild(el);
+```
+* jquery - $.unwrap()
+
+### Empty element content
+```
+var el = document.querySelector('div');
+el.innerHTML = '';
+```
+* $.empty()
+
+### Removing element
+```
+var el = document.querySelector('div'); // select the first returned <div> element 
+el.parentNode.removeChild(el);
+```
+* $.detach(), $.remove()
+
+### Insert Element after or before another element - using refNode.nextSibling
+* Helper function for insertBefore() or inserAfter()
+```
+function insertAfter(el, referenceNode) {
+    referenceNode.parentNode.insertBefore(el, referenceNode.nextSibling);
+}
+
+// example
+var newEl = document.createElement('div');
+newEl.innerHTML = '<p>Hello World!</p>';
+
+var ref = document.querySelector('div.before');
+
+insertAfter(newEl, ref);
+```
+
+```
+function insertBefore(el, referenceNode) {
+    referenceNode.parentNode.insertBefore(el, referenceNode);
+}
+
+// example
+var newEl = document.createElement('div');
+newEl.innerHTML = '<p>Hello World!</p>';
+
+var ref = document.querySelector('div.before');
+
+insertBefore(newEl, ref);
+```
+** important - Element.insertAdjacentHTML()
+
+### **Text Content** of an Element - textContent or innerHTML(IE8)
+```
+var el = document.querySelector('a');
+console.log(el.textContent);
+console.log(el.innerHTML);
+```
+
+### get and set **HTML content** - innerHTML
+```
+var el = document.querySelector('div');
+
+// get HTML content
+console.log(el.innerHTML);
+
+// set HTML content
+el.innerHTML = '<p>Hello World!</p>'
+```
+
+### Append / Prepend
+* Using InnerHTML
+```
+var el = document.querySelector('div');
+
+// append to the element's content
+el.innerHTML += '<p>Hello World!</p>';
+
+// prepend to the element's content
+el.innerHTML = '<p>Hello World!</p>' + el.innerHTML;
+```
+* Modifying innerHTML will destroy and rebuild all descendant elements of the container.
+* Event handlers bound to any of the destroyed elements are lost in the process and need to be reattached if required
+* Using **insertBefore()** and **appendChild()**
+```
+var el = document.querySelector('div');
+
+// create a p element for inserting in el
+var newEl = document.createElement('p');
+// use the innerHTML property for inserting HTML content
+// or append a textNode to the p element
+newEl.appendChild(document.createTextNode('Hello World!'));
+
+// append p as a new child to el
+el.appendChild(newEl);
+
+// same result with insertBefore()
+el.insertBefore(newEl, null);
+
+// use as second argument the child node you want to insert the new node before
+// example: prepend newEl as first child to el
+el.insertBefore(newEl, el.childNodes[0]);
+```
+
+
 
 ## Attribute
 
