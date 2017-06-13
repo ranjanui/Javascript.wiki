@@ -1,4 +1,5 @@
-# Javascript DOM Manipulation [https://plainjs.com/javascript/](https://plainjs.com/javascript/)
+# Javascript DOM Manipulation 
+* [https://plainjs.com/javascript/](https://plainjs.com/javascript/)
 ## Element vs Node
 
 ## Selecting
