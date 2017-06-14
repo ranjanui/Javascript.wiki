@@ -258,8 +258,105 @@ for (var i=0; i<divs.length ; i++) {
 
 
 ## Attribute
+### set, get and remove properties - ($.prop())
+* as element is simply an object so attribute of an element is simply property of an object
+```
+var el = document.querySelector('a.external');
+el.href = 'htpp://www.google.com'
+el.title = 'go to external link'
+delete el.attr;
+```
+* for accessing data-attr
+```
+<a href="#" data-link="http://google.com">Go to google</a>
+
+var el = document.querySelector('a');
+a.href = **a.dataset.link**;
+```
+
+### Adding, removing and testing class
+```
+el.classList.add()
+el.classList.remove()
+el.classList.contains(className)
+```
+
+### adding, getting and removing attribute(data-attr also) - ($.data() / $.attr())
+```
+el.setAttribute('href', 'link')
+el.getAttribute('href')
+el.removeAttribute('href')
+
+el.setAttribute('data-foo', 'link')
+el.getAttribute('data-foo')
+el.removeAttribute('data-foo')
+```
 
 ## Style
+### Set and get css style of an element
+* getComputedStyle() method //for modern browser, el.currentStyle properties for IE < 9
+```
+var el = document.querySelector('div');
+el.style.backgroundColor = 'green';
+el.style.display = 'none';
+el.style['border-radius'] = '5px';
+``` 
+
+### offset position of element relative parent
+```
+var el = document.querySelector('div');
+console.log(el.offsetLeft, el.offsetTop);
+```
+
+### offset position of element relative to document
+```
+function offset(el) {
+    var rect = el.getBoundingClientRect(),
+    scrollLeft = window.pageXOffset || document.documentElement.scrollLeft,
+    scrollTop = window.pageYOffset || document.documentElement.scrollTop;
+    return { top: rect.top + scrollTop, left: rect.left + scrollLeft }
+}
+
+// example use
+var div = document.querySelector('div');
+var divOffset = offset(div);
+console.log(divOffset.left, divOffset.top);
+```
+
+### height and width of element
+```
+var box = document.querySelector('div');
+
+// width and height in pixels, including padding and border
+// Corresponds to jQuery outerWidth(), outerHeight()
+var width = box.offsetWidth;
+var height = box.offsetHeight;
+
+// width and height in pixels, including padding, but without border
+// Corresponds to jQuery innerWidth(), innerHeight()
+var width = box.clientWidth;
+var height = box.clientHeight;
+```
+
+### Margin of an element
+```
+var style = window.getComputedStyle ? getComputedStyle(el, null) : el.currentStyle;
+
+var marginLeft = parseInt(style.marginLeft) || 0;
+var marginRight = parseInt(style.marginRight) || 0;
+var marginTop = parseInt(style.marginTop) || 0;
+var marginBottom = parseInt(style.marginBottom) || 0;
+```
+
+```
+//border
+var borderLeft = parseInt(style.borderLeftWidth) || 0;
+```
+
+```
+var w = window.innerWidth || document.documentElement.clientWidth || document.body.clientWidth;
+var h = window.innerHeight || document.documentElement.clientHeight || document.body.clientHeight;
+```
 
 ## Ajax
 
@@ -325,7 +422,60 @@ else document.addEventListener('click', handler);
 * x, y - similar to clientX, clientY
 * layerX, layerY
 
+### Binding and Unbinding Event Handlers
+* attachEvent() & detachEvent()
+* addEventListener() & removeEventListener()
+* $.on() & $.off()
+```
+//helper function for adding and removing event
+function addEvent(el, type, handler) {
+  if(document.attachEvent) {
+    el.attachEvent('on'+type, handler);
+  } else {
+    el.addEventListener(type, handler);
+  }
+}
+function removeEvent(el, type, handler) {
+  if(document.attachEvent) {
+    el.attachEvent('on'+type, handler);
+  } else {
+    el.addEventListener(type, handler);
+  }
+}
+
+var el = document.querySelector('textarea');
+function foo() {alert("you have clicked")}
+addEvent(el, 'click', foo);
+removeEvent(el, 'click', foo);
+```
+
+* you can also set the event attribute of an element directly. But it's only possible to assign one handler per element:
+```
+var el = document.querySelector('textarea');
+
+// set callback
+el.onblur = function(){ console.log('Blurred textarea'); };
+
+// remove callback
+delete el.onblur; //as simple as removing object property
+
+// assign handler to window object
+window.onload = function(){ alert('Window has loaded.'); };
+```
+
+* live binding: ref [https://plainjs.com/javascript/events/live-binding-event-handlers-14/](https://plainjs.com/javascript/events/live-binding-event-handlers-14/)
+
+* list of events: ref [w3schools](https://www.w3schools.com/jsref/dom_obj_event.asp)
+
+### 
 
 ## Effects
+### show/hide
+```
+var el = document.querySelector('div');
+el.style.display = "block";
+el.style.display = "none";
+``
+
 
 ## Utilities
