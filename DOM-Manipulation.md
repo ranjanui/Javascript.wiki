@@ -275,7 +275,56 @@ function handler(e) {
     // prevent the event fro bubbling up
     e.stopPropagation();
 }
+// attach handler to the keydown event of the document
+if (document.attachEvent) 
+  document.attachEvent('onkeydown', handler); //IE8
+else 
+  document.addEventListener('keydown', handler); //IE9+
 ```
+
+### Keycode from Event
+```
+function handler(e) {
+  var key = window.event ? e.keyCode : e.which;
+  console.log(key, e.shiftKey, e.altKey, e.ctrlKey);
+}
+
+if(document.attachEvent) {
+  document.attachEvent('onkeydown', handler)
+} else {
+  document.addEventListener('keydown', handler);
+}
+```
+
+### To get current mouse position
+```
+function handler(e) {
+    e = e || window.event;
+
+    var pageX = e.pageX;
+    var pageY = e.pageY;
+
+    // IE 8
+    if (pageX === undefined) {
+        pageX = e.clientX + document.body.scrollLeft + document.documentElement.scrollLeft;
+        pageY = e.clientY + document.body.scrollTop + document.documentElement.scrollTop;
+    }
+
+    console.log(pageX, pageY);
+}
+
+// attach handler to the click event of the document
+if (document.attachEvent) document.attachEvent('onclick', handler);
+else document.addEventListener('click', handler);
+```
+* **Mouse Event Properties**
+* clientX, clientY - mouse position relative to browser viewport
+* screenX, screenY - mouse position relative to physical screen
+* pageX, pageY - mouse position relative to the document
+* offsetX, offsetY - relative to the target element
+* x, y - similar to clientX, clientY
+* layerX, layerY
+
 
 ## Effects
 
