@@ -6,6 +6,15 @@ eg: window.alert("hello") or alert("hello")
 * it is not the object of javascript, it is created by browser automatically
 * imp methods - alert(), confirm(), prompt(), open(), close(), setTimeout()
 
+## What is the difference between Object.is and ===?
+* both returns same result for comparing two value except (0, -0), NaN
+```
+console.log(Object.is(0, -0)); // false
+console.log(0 === -0); //true
+
+console.log(Object.is(NaN, NaN)); //true
+console.log(NaN === NaN); // false
+```
 
 # Most asked Question
 [https://www.interviewcake.com/question/python/js-scope?](https://www.interviewcake.com/question/python/js-scope?)
