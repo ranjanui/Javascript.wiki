@@ -1,1 +1,2 @@
-Welcome to the Javascript wiki!
+* Developed by Brendan Eich in 1995
+* 
