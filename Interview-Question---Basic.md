@@ -1,3 +1,11 @@
+## what are two pillars of javascript?
+* 
+
+## What is web worker?
+
+## what is service worker?
+
+
 ## 1. What is BOM?
 **Ans.** Browser Object Model - Used to interact with the browser
 * Default object of browser is - window
