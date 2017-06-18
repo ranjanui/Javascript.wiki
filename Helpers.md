@@ -9,3 +9,5 @@
 
 ### JSON.stringify()
 * 
+
+# toString()
