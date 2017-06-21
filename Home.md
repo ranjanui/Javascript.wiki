@@ -5,3 +5,5 @@
 console.log(typeof x);
 ```
 
+* Javascript shorthand technique: [https://www.sitepoint.com/shorthand-javascript-techniques/](https://www.sitepoint.com/shorthand-javascript-techniques/)
+
