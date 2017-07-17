@@ -18,6 +18,11 @@ el.childElementCount
 el.tagName
 el.children
 ```
+* innerHTML vs innerText - innerText returns text only, remove html tags but innerHTML returns as it is.
+```
+<div id="content">some text and some <span>inner text also</span>.</div>
+```
+
 
 ## Selecting
 ### document.querySelectorAll('element/class/attribute') - returns array of element
