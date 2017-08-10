@@ -73,3 +73,4 @@ const Promise = require('bluebird');
 Promise.delay(200).delay(200).then(function() {console.log('working after delay')});
 ```
 * [http://ricostacruz.com/cheatsheets/bluebird.html](http://ricostacruz.com/cheatsheets/bluebird.html)
+* [https://runnable.com/blog/bluebird-in-the-wild-advanced-promise-based](https://runnable.com/blog/bluebird-in-the-wild-advanced-promise-based)
