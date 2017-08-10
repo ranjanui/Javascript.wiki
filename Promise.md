@@ -29,3 +29,47 @@ doSomethingElse();
 1. Promises with Async/await(ES2017+)
 2. callback (used in node)
 3. Promises with then (ES2015+)
+
+* ES5 did not have promises. Libraries like jQuery or Angular had their own custom and non-standard promise implementations.
+* Popular Promise implementations for use with ES5 are Bluebird (which is compatible with the ES6 standard) and Q (which was not originally compatible with the ES6 standard- though seems to be moving that direction) and RSVP.
+* Neither are actual polyfills in that they don't get out of the way if native promises are present because they add additional features.
+
+## Promise
+```
+var myPromise = new Promise(function(resolve, reject) {
+  if(val) {
+    resolve(val);
+  } else {
+    reject()
+  }
+})
+
+myPromise.then(function(val) {
+  console.log(val)
+}).catch(function(err) {
+  console.log(err)
+})
+```
+
+## Callbacks
+* 
+
+
+## Bluebird
+* turn callback to promise
+* consolidate multiple functions/promises
+* has additional method for promise
+* Bluebird.Promisify
+* Promise.all()
+* .spread
+* .map
+* .mapSeries
+* .each
+* .reduce
+* 
+
+```
+const Promise = require('bluebird');
+Promise.delay(200).delay(200).then(function() {console.log('working after delay')});
+```
+* [http://ricostacruz.com/cheatsheets/bluebird.html](http://ricostacruz.com/cheatsheets/bluebird.html)
