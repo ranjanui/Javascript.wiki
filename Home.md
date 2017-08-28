@@ -9,3 +9,6 @@ console.log(typeof x);
 
 ### Special Variable
 * $, $$, _ etc
+
+### Articles
+* (https://www.sitepoint.com/javascript-truthy-falsy/?lipi=urn%3Ali%3Apage%3Ad_flagship3_feed%3B7a7W4vB5TMmkbn9ze0i%2FMA%3D%3D)[https://www.sitepoint.com/javascript-truthy-falsy/?lipi=urn%3Ali%3Apage%3Ad_flagship3_feed%3B7a7W4vB5TMmkbn9ze0i%2FMA%3D%3D]
